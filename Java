@@ -1,0 +1,160 @@
+import java.util.Random;
+import java.util.Scanner;
+
+public class ChardeeMacDennis {
+    private static final Random rand = new Random();
+    private static final Scanner scanner = new Scanner(System.in);
+    private static int team1Score = 0;
+    private static int team2Score = 0;
+
+    public static void main(String[] args) {
+        System.out.println("Welcome to Hanniley KaiJackstin : The Game of Games!");
+        System.out.println("Two teams will compete across 3 levels: Mind, Body, and Spirit.");
+        System.out.println("Enter 'y' to proceed with each challenge. Let’s get annihilated!\n");
+
+        // Play through each level
+        playLevel("Mind", 1);
+        playLevel("Body", 2);
+        playLevel("Spirit", 3);
+
+        // Determine the winner
+        determineWinner();
+    }
+
+    private static void playLevel(String levelName, int levelNumber) {
+        System.out.println("\n--- Level " + levelNumber + ": " + levelName + " ---");
+        System.out.println("Drink: " + getDrinkForLevel(levelNumber));
+        System.out.println("Complete 5 challenges to advance!\n");
+
+        int challengesCompleted = 0;
+        while (challengesCompleted < 5) {
+            String challenge = getRandomChallenge(levelNumber);
+            System.out.println("Challenge: " + challenge);
+
+            System.out.print("Did Team 1 succeed? (y/n): ");
+            boolean team1Success = scanner.nextLine().equalsIgnoreCase("y");
+            System.out.print("Did Team 2 succeed? (y/n): ");
+            boolean team2Success = scanner.nextLine().equalsIgnoreCase("y");
+
+            if (team1Success) {
+                team1Score++;
+                System.out.println("Team 1 scores! Team 2 drinks!");
+            } else {
+                System.out.println("Team 1 fails! Team 1 drinks!");
+            }
+
+            if (team2Success) {
+                team2Score++;
+                System.out.println("Team 2 scores! Team 1 drinks!");
+            } else {
+                System.out.println("Team 2 fails! Team 2 drinks!");
+            }
+
+            challengesCompleted++;
+        }
+
+        System.out.println("Level " + levelName + " complete!");
+        System.out.println("Scores - Team 1: " + team1Score + ", Team 2: " + team2Score);
+    }
+
+    private static String getRandomChallenge(int level) {
+        String[] names = {"Justin", "Jack B", "Kai", "Hannah", "Jamison", "Riley", "Wylie"};
+        String[] dirtyWords = {
+            "moist", "spank", "thrust", "juicy", "rawdog", 
+            "dongle", "pickle tickler", "meat sword", "choke", "gag",
+            "spank bank", "nut butter", "deep dish", "daddy issues", "lube fest",
+            "glazed donut", "backdoor bandit", "soggy waffle", "shaft", "panty dropper", "porn bucket",
+            "gorney", "Ye", "Hotler", "Jeffrey Epstein", "The Ham-Burgler", "Mitch Mcconnell", "N", "Five Nights At Freddys Fart Porn", 
+            "P Diddy", "TheRapist", "Monica Lewinski", "The hooked abortion", "HOURNGRY", "tits 'n shit", 
+        };
+
+        // Mind challenges
+        String[] mindChallenges = {
+            "Answer: What’s the greatest band ever? (Subjective - argue it out!)",
+            "Guess what your teammate draws on your back (no peeking!)",
+            "Solve this puzzle: 2 + 2 = ?",
+            names[rand.nextInt(names.length)] + " has to impersonate " + names[rand.nextInt(names.length)] + " for the rest of the game",
+            "Read a paragraph of legal text and explain what it means… if you can.",
+            "Recite an entire passage from The Bible (or Rocky IV).",
+            "Answer the riddle: 'If the rat king has four tails but no bodies, where’s the cheese?'",
+            "Puzzle: Put this bottle back together",
+            "Everyone give $5 to " + names[rand.nextInt(names.length)],
+            "Say the alphabet backwards",
+            "You are shown a name. Decide: Is it a real celebrity or a criminal?",
+            "What element has the highest melting point?",
+            names[rand.nextInt(names.length)] + " cannot use the letter 'e' for the next three minutes",
+            "Would you rather have unlimited games, but no bacon. Or games, unlimited games, but no games: explain your answer in a well-thought-out thesis",
+            names[rand.nextInt(names.length)] + " is now " + dirtyWords[rand.nextInt(dirtyWords.length)] + " for the rest of the game",
+            "Choose a country: your team must speak in an accent from that country for the rest of the level"
+            
+        };
+
+        // Body challenges
+        String[] bodyChallenges = {
+            "Hold your breath for 45 seconds (simulated - say 'done' when finished)",
+            "Spin around 5 times and type 'straight' without typos",
+            "No swearing for this challenge! Say 'fudge' instead - did you slip?",
+            "Hold your hand in a bucket of hot beer for 30 seconds, and then drink it",
+            "Break a board… made of something ridiculous, like an old VHS tape or a frozen steak.",
+            "Drink an entire 'No Messin With Nessen'",
+            names[rand.nextInt(names.length)] + " has to punch" + names[rand.nextInt(names.length)],
+            "Take a shot and then immediately do five jumping jacks without puking",
+            "My Nama Cheff: Make Mac & Cheese in your mouth and eat it",
+            names[rand.nextInt(names.length)] + " is Helen Keller for 3 turns. Do what you think is necessary for them to become Helen Keller.",
+            "Uh oh! " + names[rand.nextInt(names.length)] + " has lost the ability to use their hands. Tape two beer cans or bottles to their hands and they gain back access when they finish!",
+            "Build a house of cards while the other team tries to destroy it.",
+            "Play a game of Rage Cage tm",
+            "RACE WAR: Each team selects a member to sardine accross the room"
+        };
+
+        // Spirit challenges
+        String[] spiritChallenges = {
+            "Insult your teammate without crying (keep it brutal!)",
+            "Confess your most embarrassing moment or drink twice",
+            "Stare into your opponent’s eyes for 40 seconds - first to laugh drinks",
+            "Let the group choose an embarrassing celebrity impression for you to perform for a full minute",
+            "Close your eyes, and let a member of the other team feed you a 'Mystery Item'",
+            "Chug a glass of whatever Justin mixes together behind the bar",
+            names[rand.nextInt(names.length)] + " is now 2025 'Ye' for the rest of the game",
+            "Say three things nice about " + names[rand.nextInt(names.length)],
+            "Someone gets to make up one final rule that everyone must obey for the next five minutes",
+            "'It's Time to Spin the Wheel!' Spin a wheel with the numbers 1 - 6 on it. The number that it landed on your team has to consume that many shots in 30 seconds!",
+            names[rand.nextInt(names.length)] + " is now the egg man. Figure it the fuck out.",
+            names[rand.nextInt(names.length)] + " has to do a 2-minute stand-up routine. Make it funny!",
+            "No more legs for " + names[rand.nextInt(names.length)]
+        };
+
+        // Select the appropriate challenge category based on the level
+        switch (level) {
+            case 1: return mindChallenges[rand.nextInt(mindChallenges.length)];
+            case 2: return bodyChallenges[rand.nextInt(bodyChallenges.length)];
+            case 3: return spiritChallenges[rand.nextInt(spiritChallenges.length)];
+            default: return "Chance card: Flip a coin - heads you win, tails you drink!";
+        }
+    }
+
+    private static String getDrinkForLevel(int level) {
+        switch (level) {
+            case 1: return "Wine";
+            case 2: return "Beer";
+            case 3: return "Hard Liquor";
+            default: return "Water (cheaters!)";
+        }
+    }
+
+    private static void determineWinner() {
+        System.out.println("\n--- Game Over ---");
+        System.out.println("Final Scores - Team 1: " + team1Score + ", Team 2: " + team2Score);
+
+        if (team1Score > team2Score) {
+            System.out.println("Team 1 wins! Smash Team 2’s imaginary game pieces!");
+        } else if (team2Score > team1Score) {
+            System.out.println("Team 2 wins! Smash Team 1’s imaginary game pieces!");
+        } else {
+            System.out.println("Tie! Black Card time - flipping a coin...");
+            boolean coin = rand.nextBoolean();
+            System.out.println("Coin lands " + (coin ? "heads" : "tails") + "!");
+            System.out.println("Team " + (coin ? "1" : "2") + " wins by dumb luck!");
+        }
+    }
+}
